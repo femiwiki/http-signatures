@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace Femiwiki\HttpSignatures;
 
+use Psr\Http\Message\RequestInterface;
+
 /**
  * draft-cavage-http-signatures-12 as Mastodon uses it: rsa-sha256 over (request-target), host,
  * date and, on a POST, digest.
@@ -75,6 +77,37 @@ class Cavage
             implode(' ', $names),
             base64_encode($signature),
         );
+    }
+
+    /**
+     * The request with Host, Date and Signature headers, signed over (request-target), host,
+     * date and, if the request has one, digest. Pass it to DocumentFetcher as its signer to
+     * fetch as an actor of your own.
+     *
+     * @throws \InvalidArgumentException When the private key does not load
+     */
+    public static function signRequest(
+        RequestInterface $request,
+        string $keyId,
+        string $privateKeyPem,
+        ?int $now = null,
+    ): RequestInterface {
+        $uri = $request->getUri();
+        $port = $uri->getPort();
+        $query = $uri->getQuery();
+        $headers = [
+            'host' => $uri->getHost() . ($port !== null ? ":{$port}" : ''),
+            'date' => gmdate('D, d M Y H:i:s \G\M\T', $now ?? time()),
+        ];
+        if ($request->hasHeader('digest')) {
+            $headers['digest'] = $request->getHeaderLine('digest');
+        }
+        $target = ($uri->getPath() !== '' ? $uri->getPath() : '/') . ($query !== '' ? "?{$query}" : '');
+        $signature = self::sign($request->getMethod(), $target, $headers, $keyId, $privateKeyPem);
+        return $request
+            ->withHeader('Host', $headers['host'])
+            ->withHeader('Date', $headers['date'])
+            ->withHeader('Signature', $signature);
     }
 
     public static function verify(string $signingString, string $signature, string $publicKeyPem): bool

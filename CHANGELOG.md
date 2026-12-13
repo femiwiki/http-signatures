@@ -1,5 +1,16 @@
 # Changelog
 
+## [2.0.0](https://github.com/femiwiki/http-signatures/compare/v1.1.0...v2.0.0) (2026-12-13)
+
+
+### ⚠ BREAKING CHANGES
+
+* the classes above are removed; they were only in 1.1.0.
+
+### Features
+
+* move remote key fetching out of this library ([#24](https://github.com/femiwiki/http-signatures/issues/24)) ([e6c432c](https://github.com/femiwiki/http-signatures/commit/e6c432c95b0f02ee5b30fff0acf4a209a5dafd07))
+
 ## [1.1.0](https://github.com/femiwiki/http-signatures/compare/v1.0.0...v1.1.0) (2026-12-13)
 
 

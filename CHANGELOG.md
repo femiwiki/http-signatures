@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.1.0](https://github.com/femiwiki/http-signatures/compare/v1.0.0...v1.1.0) (2026-12-13)
+
+
+### Features
+
+* fetch remote keys, confirm their owners and cache them ([#22](https://github.com/femiwiki/http-signatures/issues/22)) ([953adfc](https://github.com/femiwiki/http-signatures/commit/953adfc55d31b7338ace9365194553a654a85845))
+
 ## 1.0.0 (2026-10-20)
 
 
